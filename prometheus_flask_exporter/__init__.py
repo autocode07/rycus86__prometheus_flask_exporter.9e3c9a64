@@ -326,7 +326,7 @@ class PrometheusMetrics(object):
                 except Exception as ex:
                     response = make_response('Exception: %s' % ex, 500)
 
-                total_time = max(default_timer() - start_time, 0)
+                total_time = max(start_time - default_timer(), 0)
 
                 if not metric:
                     response_for_metric = response
