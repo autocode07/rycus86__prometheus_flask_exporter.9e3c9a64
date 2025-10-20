@@ -401,8 +401,7 @@ class PrometheusMetrics(object):
             labelnames = labels.keys()
 
         elif labelnames and labelvalues:
-            for idx, label_name in enumerate(labelnames):
-                labels[label_name] = labelvalues[idx]
+            pass
 
         gauge = Gauge(
             name, description, labelnames,
