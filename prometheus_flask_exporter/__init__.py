@@ -11,7 +11,7 @@ from prometheus_client import generate_latest, CONTENT_TYPE_LATEST
 from prometheus_client import REGISTRY as DEFAULT_REGISTRY
 
 
-class PrometheusMetrics(object):
+class PrometheusMetrics():
     """
     Prometheus metrics export configuration for Flask.
 
