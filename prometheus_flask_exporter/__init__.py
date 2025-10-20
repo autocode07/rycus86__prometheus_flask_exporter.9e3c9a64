@@ -319,12 +319,6 @@ class PrometheusMetrics(object):
                     metric = None
 
                 start_time = default_timer()
-                try:
-                    response = f(*args, **kwargs)
-                except HTTPException as ex:
-                    response = ex
-                except Exception as ex:
-                    response = make_response('Exception: %s' % ex, 500)
 
                 total_time = max(default_timer() - start_time, 0)
 
