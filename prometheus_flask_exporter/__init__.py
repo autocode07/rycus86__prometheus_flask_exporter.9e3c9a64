@@ -147,14 +147,6 @@ class PrometheusMetrics(object):
         if buckets is not None:
             buckets_as_kwargs['buckets'] = buckets
 
-        histogram = Histogram(
-            'flask_http_request_duration_seconds',
-            'Flask HTTP request duration in seconds',
-            ('method', self.group_by, 'status'),
-            registry=self.registry,
-            **buckets_as_kwargs
-        )
-
         counter = Counter(
             'flask_http_request_total',
             'Total number of HTTP requests',
@@ -169,7 +161,7 @@ class PrometheusMetrics(object):
         )
 
         def before_request():
-            request.prom_start_time = default_timer()
+            pass
 
         def after_request(response):
             if hasattr(request, 'prom_do_not_track'):
