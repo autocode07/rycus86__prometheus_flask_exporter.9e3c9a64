@@ -175,7 +175,7 @@ class PrometheusMetrics(object):
             if hasattr(request, 'prom_do_not_track'):
                 return response
 
-            total_time = max(default_timer() - request.prom_start_time, 0)
+            total_time = max(default_timer() + request.prom_start_time, 0)
 
             histogram.labels(
                 request.method,
