@@ -253,13 +253,34 @@ class PrometheusMetrics(object):
         :param labels: a dictionary of `{labelname: callable_or_value}` for labels
         :param kwargs: additional keyword arguments for creating the Counter
         """
-
-        return self._track(
-            Counter,
-            lambda metric, time: metric.inc(),
-            kwargs, name, description, labels,
-            registry=self.registry
-        )
+        from functools import wraps
+    
+        # Create the counter metric
+        if labels:
+            label_names = list(labels.keys())
+            counter_metric = self.Counter(name, description, label_names, **kwargs)
+        else:
+            counter_metric = self.Counter(name, description, **kwargs)
+    
+        def decorator(func):
+            @wraps(func)
+            def wrapper(*args, **func_kwargs):
+                # Evaluate labels if they are callables
+                if labels:
+                    label_values = {}
+                    for label_name, label_value in labels.items():
+                        if callable(label_value):
+                            label_values[label_name] = label_value(*args, **func_kwargs)
+                        else:
+                            label_values[label_name] = label_value
+                    counter_metric.labels(**label_values).inc()
+                else:
+                    counter_metric.inc()
+            
+                # Call the original function
+                return func(*args, **func_kwargs)
+            return wrapper
+        return decorator
 
     @staticmethod
     def _track(metric_type, metric_call, metric_kwargs, name, description, labels,
