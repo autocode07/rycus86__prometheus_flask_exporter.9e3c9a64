@@ -126,7 +126,8 @@ class PrometheusMetrics(object):
         self.register_endpoint(endpoint, app)
 
         def run_app():
-            app.run(host=host, port=port)
+            """TODO: Implement this function"""
+            pass
 
         thread = threading.Thread(target=run_app)
         thread.setDaemon(True)
