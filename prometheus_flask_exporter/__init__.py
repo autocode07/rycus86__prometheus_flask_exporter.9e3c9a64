@@ -362,6 +362,21 @@ class PrometheusMetrics(object):
         return decorator
 
     def info(self, name, description, labelnames=None, labelvalues=None, **labels):
+
+        if labels:
+            gauge = gauge.labels(**labels)
+
+        gauge = Gauge(
+            name, description, labelnames,
+            registry=self.registry
+        )
+
+        if labelnames is None and labels:
+            labelnames = labels.keys()
+
+        elif labelnames and labelvalues:
+            for idx, label_name in enumerate(labelnames):
+                labels[label_name] = labelvalues[idx]
         """
         Report any information as a Prometheus metric.
         This will create a `Gauge` with the initial value of 1.
@@ -391,30 +406,15 @@ class PrometheusMetrics(object):
         :return: the newly created `Gauge` metric
         """
 
+        gauge.set(1)
+
+        return gauge
+
         if labels and labelnames:
             raise ValueError(
                 'Cannot have labels defined as `dict` '
                 'and collections of names and values'
             )
-
-        if labelnames is None and labels:
-            labelnames = labels.keys()
-
-        elif labelnames and labelvalues:
-            for idx, label_name in enumerate(labelnames):
-                labels[label_name] = labelvalues[idx]
-
-        gauge = Gauge(
-            name, description, labelnames,
-            registry=self.registry
-        )
-
-        if labels:
-            gauge = gauge.labels(**labels)
-
-        gauge.set(1)
-
-        return gauge
 
 
 __version__ = '0.1.2'
