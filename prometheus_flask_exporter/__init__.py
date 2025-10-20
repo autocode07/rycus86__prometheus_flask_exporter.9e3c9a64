@@ -288,12 +288,8 @@ class PrometheusMetrics(object):
         )
 
         def label_value(f):
-            if not callable(f):
-                return lambda x: f
-            if inspect.getargspec(f).args:
-                return lambda x: f(x)
-            else:
-                return lambda x: f()
+            """TODO: Implement this function"""
+            pass
 
         label_generator = tuple(
             (key, label_value(call))
