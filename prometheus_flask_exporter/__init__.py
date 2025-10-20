@@ -121,16 +121,9 @@ class PrometheusMetrics(object):
         :param endpoint: the URL path to expose the endpoint on
             (default: `/metrics`)
         """
-
-        app = Flask('prometheus-flask-exporter-%d' % port)
+        app = Flask(__name__)
         self.register_endpoint(endpoint, app)
-
-        def run_app():
-            app.run(host=host, port=port)
-
-        thread = threading.Thread(target=run_app)
-        thread.setDaemon(True)
-        thread.start()
+        app.run(host=host, port=port)
 
     def export_defaults(self, buckets=None):
         """
