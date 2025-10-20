@@ -312,11 +312,10 @@ class PrometheusMetrics(object):
             @functools.wraps(f)
             def func(*args, **kwargs):
                 if before:
+                    metric = None
+                else:
                     metric = get_metric(None)
                     before(metric)
-
-                else:
-                    metric = None
 
                 start_time = default_timer()
                 try:
