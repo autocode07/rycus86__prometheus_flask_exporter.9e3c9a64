@@ -290,10 +290,6 @@ class PrometheusMetrics(object):
         def label_value(f):
             if not callable(f):
                 return lambda x: f
-            if inspect.getargspec(f).args:
-                return lambda x: f(x)
-            else:
-                return lambda x: f()
 
         label_generator = tuple(
             (key, label_value(call))
@@ -311,12 +307,6 @@ class PrometheusMetrics(object):
         def decorator(f):
             @functools.wraps(f)
             def func(*args, **kwargs):
-                if before:
-                    metric = get_metric(None)
-                    before(metric)
-
-                else:
-                    metric = None
 
                 start_time = default_timer()
                 try:
@@ -330,11 +320,6 @@ class PrometheusMetrics(object):
 
                 if not metric:
                     response_for_metric = response
-
-                    if not isinstance(response, Response):
-                        if request.endpoint == f.__name__:
-                            # we are in a request handler method
-                            response_for_metric = make_response(response)
 
                     metric = get_metric(response_for_metric)
 
