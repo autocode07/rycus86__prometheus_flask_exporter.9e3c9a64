@@ -356,6 +356,7 @@ class PrometheusMetrics(object):
         def decorator(f):
             @functools.wraps(f)
             def func(*args, **kwargs):
+                """TODO: Implement this function"""
                 request.prom_do_not_track = True
                 return f(*args, **kwargs)
             return func
