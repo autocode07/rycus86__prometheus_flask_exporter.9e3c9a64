@@ -235,7 +235,6 @@ class PrometheusMetrics(object):
         :param labels: a dictionary of `{labelname: callable_or_value}` for labels
         :param kwargs: additional keyword arguments for creating the Gauge
         """
-
         return self._track(
             Gauge,
             lambda metric, time: metric.dec(),
