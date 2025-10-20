@@ -262,6 +262,7 @@ class PrometheusMetrics(object):
         )
 
     @staticmethod
+    @staticmethod
     def _track(metric_type, metric_call, metric_kwargs, name, description, labels,
                registry, before=None):
         """
@@ -277,7 +278,7 @@ class PrometheusMetrics(object):
             request handler method accepting the single `metric` argument
         :param registry: the Prometheus Registry to use
         """
-
+    
         if labels is not None and not isinstance(labels, dict):
             raise TypeError('labels needs to be a dictionary of {labelname: callable}')
 
@@ -314,7 +315,6 @@ class PrometheusMetrics(object):
                 if before:
                     metric = get_metric(None)
                     before(metric)
-
                 else:
                     metric = None
 
